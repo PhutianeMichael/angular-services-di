@@ -6,7 +6,7 @@
     Prices listed are per hour.
   </div>
   <ul class="products">
-    @for (engineer of squad; track engineer.id) {
+    @for (engineer of squad | async; track engineer.id) {
     <li class="product-item" >
       <bot-product-details [product]="engineer">
         <button class="cta" (click)="addToCart(engineer)">Hire</button>

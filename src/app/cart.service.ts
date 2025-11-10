@@ -1,7 +1,7 @@
 import { computed, Inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { Product } from '@shared/product.model';
 
-type CartyOptions = {
+export type CartyOptions = {
   persistenceType: string,
   persistenceKey: string,
 }

@@ -4,7 +4,7 @@ import { SearchComponent } from '@catalog/search/search.component';
 import { CartComponent } from '@shared/cart/cart.component';
 import { SquadCatalogComponent } from './squad/squad-catalog/squad-catalog.component';
 import { PRODUCTS_ROUTES_TOKENS } from './products.constants';
-import { CART_OPTIONS_TOKEN, CartService } from './cart.service';
+import { CART_OPTIONS_TOKEN, CartService, CartyOptions } from './cart.service';
 
 export const routes: Routes = [
   { path: PRODUCTS_ROUTES_TOKENS.CATALOG, component: CatalogComponent, title: "Catalog - Joe's Robot Shop" },
@@ -13,10 +13,16 @@ export const routes: Routes = [
   {
     path: PRODUCTS_ROUTES_TOKENS.SQUAD,
     providers: [
-      CartService,
       {
         provide: CART_OPTIONS_TOKEN,
         useValue:  {persistenceType: 'local', persistenceKey: 'squad-cart'},
+        multi: false
+      },
+      {
+        provide: CartService,
+        useFactory: (cartOptions: CartyOptions) => { return  new CartService(cartOptions)},
+        deps: [CART_OPTIONS_TOKEN],
+        multi: false
       }
     ],
     children: [
