@@ -1,11 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Product } from './product.model';
 import { ProductDetailsComponent } from '@shared/product-details/product-details.component';
 import { CommonModule } from '@angular/common';
-import { productsArray } from './products-data';
 import { ProductsService } from '@catalog/products.service';
 import { CartService } from '../cart.service';
-import { Observable } from 'rxjs';
 
 @Component({
   standalone: true,

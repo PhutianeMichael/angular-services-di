@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ProductDetailsComponent } from '@shared/product-details/product-details.component';
 import { CommonModule } from '@angular/common';
 import { Product } from '../product.model';
-import { productsArray } from '../products-data';
 import { ProductsService } from '@catalog/products.service';
 import { CartService } from '../../cart.service';
 
@@ -38,7 +37,7 @@ export class SearchComponent implements OnInit {
     return this.searchTerm === ''
       ? this.products
       : this.products.filter(
-        (product: Product) => product.name.toLowerCase().includes(this.searchTerm)
+        (product: Product) => product.name.toLowerCase().includes(this.searchTerm),
       );
   }
 }
