@@ -1,4 +1,4 @@
-import { Component, Inject, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Product } from '@shared/product.model';
 import { CommonModule } from '@angular/common';
 import { ProductDetailsComponent } from '@shared/product-details/product-details.component';
@@ -14,12 +14,13 @@ import { Observable } from 'rxjs';
   styleUrls: ['./squad-catalog.component.css'],
   providers: [
     EngineersService,
-  ]
+  ],
 })
 export class SquadCatalogComponent {
   cartService = inject(CartService)
   engineersService = inject(EngineersService)
   squad: Observable<Product[]> = this.engineersService.getProducts()
+
   addToCart(engineer: Product) {
     this.cartService.add(engineer);
   }
