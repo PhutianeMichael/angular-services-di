@@ -1,0 +1,11 @@
+<div class="container">
+  <ul class="products">
+    @for ( product of products$ | async; track product.id) {
+    <li class="product-item" >
+      <bot-product-details [product]="product">
+        <button class="cta" (click)="addToCart(product)">Buy</button>
+      </bot-product-details>
+    </li>
+    }
+  </ul>
+</div>
